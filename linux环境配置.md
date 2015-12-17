@@ -16,3 +16,71 @@ export JAVA_HOME=/data/jdk7
 export PATH=$JAVA_HOME/bin:$PATH
 export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 ```
+# 2 hadoop配置
+## 2.0 prepare
+### 2.0.0 hadoop文件
+```tar -zxvf hadoop-tar.gz -C /hadoop/hadoop262```
+### 2.0.1 hadoop 环境变量
+```shell
+export HADOOP_HOME=/hadoop/hadoop262
+export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$PATH
+```
+## 2.1 hadoop 配置文件(/hadoop/hadoop262/etc/hadoop)
+### 2.1.0 hadoop-env.sh
+```shell
+# 大概25行左右 修改JAVA_HOME
+# 原来是export JAVA_HOME=${JAVA_HOME}必须改成具体值
+export JAVA_HOME=/data/jdk7
+```
+### 2.1.1 core-site.xml
+```xml
+<configuration>
+	<!-- 用来指定HDFS的老大(NameNode)的地址 --> 
+       <property>
+                <name>fs.defaultFS</name>
+                <value>hdfs://hadoop:9000</value>
+        </property>
+        <!-- 用来指定hadoop运行时产生的临时文件存放目录  -->
+        <property>
+                <name>hadoop.tmp.dir</name>
+                <value>/hadoop/hadoop262/tmp</value>
+        </property>
+</configuration>
+```
+### 2.1.2 hdfs-site.xml
+```xml
+<configuration>
+	<!-- 指定 HDFS 保存数据的副本数 -->
+        <property>
+                <name>dfs.replication</name>
+                <value>1</value>
+        </property>
+</configuration>
+```
+
+### 2.1.3 mapred-site.xml
+```xml
+<configuration>
+    <!-- 告诉 hadoop:以后MapReduce运行在yarn上  -->
+    <property>
+            <name>mapreduce.framework.name</name>
+            <value>yarn</value>
+    </property>
+</configuration>
+```
+### 2.1.4 yarn-site.xml
+```xml
+<configuration>
+    <!-- 指定yarn的老大(resourceManager)的地址 -->
+    <property>
+            <name>yarn.resourcemanager.hostname</name>
+            <value>hadoop</value>
+    </property>
+
+    <!-- 告诉NodeManager: 获取数据的方式是shuffle的方式 -->
+    <property>
+            <name>yarn.nodemanager.aux-services</name>
+            <value>mapreduce_shuffle</value>
+    </property>
+</configuration>
+```
