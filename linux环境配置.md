@@ -31,6 +31,7 @@ export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 # 大概25行左右 修改JAVA_HOME
 # 原来是export JAVA_HOME=${JAVA_HOME}必须改成具体值
 export JAVA_HOME=/data/jdk7
+export HADOOP_HOME=/hadoop/hadoop226
 ```
 ### 2.1.1 core-site.xml
 ```xml
@@ -86,5 +87,9 @@ export JAVA_HOME=/data/jdk7
 ```
 ## 2.2 格式化HDFS
 ```hdfs namenode -format```
+
 ## 2.3 启动
 ```start-all.sh```
+
+# 3 其他配置
+## 3.0 ssh免登陆
