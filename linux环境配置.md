@@ -23,7 +23,7 @@ export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 ### 2.0.1 hadoop 环境变量
 ```shell
 export HADOOP_HOME=/hadoop/hadoop262
-export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$PATH
+export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 ```
 ## 2.1 hadoop 配置文件(/hadoop/hadoop262/etc/hadoop)
 ### 2.1.0 hadoop-env.sh
@@ -84,3 +84,7 @@ export JAVA_HOME=/data/jdk7
     </property>
 </configuration>
 ```
+## 2.2 格式化HDFS
+```hdfs namenode -format```
+## 2.3 启动
+```start-all.sh```
