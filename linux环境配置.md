@@ -89,7 +89,38 @@ export HADOOP_HOME=/hadoop/hadoop226
 ```hdfs namenode -format```
 
 ## 2.3 启动
-```start-all.sh```
+
+``` start-all.sh ```
+> 可用```http://${hostname}:50070```或者```http://${hostname}:8088```访问
+
+
 
 # 3 其他配置
+
 ## 3.0 ssh免登陆
+
+```shell
+# 1 生成密钥
+ssh-keygen -t rsa
+# 2 复制公钥
+cp ~/.ssh/id_rsa.pub ~/.ssh/authorized_keys
+# 2 如果文件authorized_keys已经存在 可用如下命令追加
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+# 2 或者可用命令直接发送公钥
+ssh-copy-id ${dest_host}
+```
+
+# 3.1 sshd 开机自启动
+```shell
+# 查看状态
+chkconfig --list sshd
+#sshd	0:off	1:off	2:off	3:off	4:off	5:off	6:off
+#设置开机自动
+chkconfig sshd on
+#状态变成:
+#sshd 	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+```
+
+# 4 FAQ
+
+- 未免出现其他问题，可将防火墙关闭
